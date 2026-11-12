@@ -1,7 +1,7 @@
 {
   "name": "lite-matter",
   "version": "0.1.2",
-  "description": "Ultra lightweight, zero-bloat frontmatter extractor.",
+  "description": "Ultra lightweight, zero-bloat frontmatter extractor for markdown and text engines.",
   "type": "module",
   "files": [
     "dist"
@@ -32,11 +32,17 @@
     "yaml",
     "markdown",
     "minimal",
+    "zero-dependency",
+    "fast-parser",
+    "metadata",
+    "yaml-extractor",
+    "static-site-generator",
+    "ssg",
+    "docmd",
     "typescript",
     "javascript",
     "nodejs",
-    "browser",
-    "docmd"
+    "browser"
   ],
   "author": {
     "name": "Ghazi",
@@ -44,13 +50,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/docmd-io/lite-matter.git",
-    "directory": "lite-matter"
+    "url": "git+https://github.com/docmd-io/lite-matter.git"
   },
   "bugs": {
     "url": "https://github.com/docmd-io/lite-matter/issues"
   },
   "homepage": "https://docmd.io",
-  "funding": "https://github.com/sponsors/mgks",
+  "funding": "https://github.com/sponsors/docmd-io",
   "license": "MIT"
 }
