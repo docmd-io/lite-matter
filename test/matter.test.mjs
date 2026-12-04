@@ -99,3 +99,50 @@ describe('brute fuzz: adversarial input never throws', () => {
     assert.ok(iterations > 0);
   });
 });
+
+describe('security & fast-path invariants', () => {
+  it('strips __proto__, constructor, and prototype keys (CWE-1321)', () => {
+    const payload = [
+      '---',
+      'title: Safe',
+      '__proto__:',
+      '  polluted: yes',
+      'nested:',
+      '  constructor:',
+      '    prototype:',
+      '      hacked: true',
+      '  ok: 1',
+      '---',
+      'Body text',
+    ].join('\n');
+
+    const r = matter(payload);
+    assert.equal(r.data.title, 'Safe');
+    assert.equal(r.data.nested.ok, 1);
+    assert.equal(({}).polluted, undefined);
+    assert.equal(Object.prototype.hasOwnProperty.call(r.data, '__proto__'), false);
+    assert.equal(Object.prototype.hasOwnProperty.call(r.data.nested, 'constructor'), false);
+    assert.equal(r.content, 'Body text');
+  });
+
+  it('coerces non-object root YAML (scalars / arrays) to empty data object', () => {
+    const scalarRes = matter('---\njust a string\n---\nBody');
+    assert.deepEqual(scalarRes.data, {});
+    assert.equal(scalarRes.content, 'Body');
+
+    const arrRes = matter('---\n- item1\n- item2\n---\nBody');
+    assert.deepEqual(arrRes.data, {});
+    assert.equal(arrRes.content, 'Body');
+  });
+
+  it('strips empty frontmatter cleanly and supports UTF-8 BOM', () => {
+    const emptyRes = matter('---\n---\nhello');
+    assert.deepEqual(emptyRes.data, {});
+    assert.equal(emptyRes.content, 'hello');
+
+    const bomRes = matter('\uFEFF---\ntitle: BOM\n---\ncontent');
+    assert.equal(bomRes.data.title, 'BOM');
+    assert.equal(bomRes.content, 'content');
+  });
+});
+
