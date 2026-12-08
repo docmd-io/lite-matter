@@ -1,6 +1,6 @@
 {
   "name": "lite-matter",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Ultra lightweight, zero-bloat frontmatter extractor for markdown and text engines.",
   "type": "module",
   "files": [
